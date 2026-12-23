@@ -18,8 +18,8 @@ jobs:
       fail-fast: false
       matrix:
         os:
-        - 14
         - 15
+        - 26
 
     steps:
 
