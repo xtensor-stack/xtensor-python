@@ -37,7 +37,7 @@ namespace xt
             template <class T>
             bool test_has_strides(T const&)
             {
-                return xt::has_strides<T>::value;
+                return xt::strided_expression<T>;
             }
 
             template <class T>

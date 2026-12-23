@@ -451,7 +451,7 @@ namespace xt
 
         compute_strides(shape, layout, strides);
         init_array(shape, strides);
-        semantic_base::assign(e);
+        semantic_base::assign(e, noalias);
     }
 
     /**
