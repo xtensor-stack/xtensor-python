@@ -17,13 +17,13 @@
 
 namespace xt
 {
-    template <class E, std::enable_if_t<!xt::has_fixed_rank_t<E>::value, int> = 0>
+    template <class E, std::enable_if_t<!xt::has_fixed_rank<E>(), int> = 0>
     inline bool sfinae_has_fixed_rank(E&&)
     {
         return false;
     }
 
-    template <class E, std::enable_if_t<xt::has_fixed_rank_t<E>::value, int> = 0>
+    template <class E, std::enable_if_t<xt::has_fixed_rank<E>(), int> = 0>
     inline bool sfinae_has_fixed_rank(E&&)
     {
         return true;
@@ -46,8 +46,8 @@ namespace xt
         xt::pytensor<double, 2> B = xt::zeros<double>({2, 2});
         xt::pyarray<double> C = xt::zeros<double>({2, 2});
 
-        EXPECT_TRUE(xt::get_rank<decltype(A)>::value == 1ul);
-        EXPECT_TRUE(xt::get_rank<decltype(B)>::value == 2ul);
-        EXPECT_TRUE(xt::get_rank<decltype(C)>::value == SIZE_MAX);
+        EXPECT_TRUE(xt::get_rank<decltype(A)>() == 1ul);
+        EXPECT_TRUE(xt::get_rank<decltype(B)>() == 2ul);
+        EXPECT_TRUE(xt::get_rank<decltype(C)>() == SIZE_MAX);
     }
 }

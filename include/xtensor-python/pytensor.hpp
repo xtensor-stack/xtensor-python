@@ -420,7 +420,7 @@ namespace xt
         strides_type strides = xtl::make_sequence<strides_type>(N, size_type(0));
         compute_strides(shape, layout_type::row_major, strides);
         init_tensor(shape, strides);
-        semantic_base::assign(e);
+        semantic_base::assign(e, noalias);
     }
 
     /**
